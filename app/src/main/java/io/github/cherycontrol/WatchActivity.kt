@@ -465,7 +465,7 @@ class WatchActivity : Activity() {
             ensureBlePermissions {
                 val c = selected ?: return@ensureBlePermissions
                 work {
-                    val b = ble ?: WatchBle(applicationContext) { title, detail -> runOnUiThread { bleState = title; bleDetail = detail; val keep = title.startsWith("正在") || title.startsWith("等待") || title.contains("重试"); if(keep) window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); if(page == Page.BLE && !busy && !isFinishing) draw() } }.also { ble = it }
+                    val b = ble ?: WatchBle(applicationContext) { title, detail -> runOnUiThread { bleState = title; bleDetail = detail; val keep = !title.contains("失败") && title != "已断开"; if(keep) window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); if(page == Page.BLE && !busy && !isFinishing) draw() } }.also { ble = it }
                     b.prepare(c) { title, detail -> bleState = title; bleDetail = detail }
                     bleState = b.stateText
                 }
@@ -526,6 +526,7 @@ class WatchActivity : Activity() {
     override fun onBackPressed() {navigateBack()}
     private fun navigateBack() {
         if(busy) return
+        if(page == Page.BLE) window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         when(page) {
             Page.CONFIRM -> go(returnPage)
             Page.CLIMATE,Page.RECEIPT -> go(Page.CONTROL)
