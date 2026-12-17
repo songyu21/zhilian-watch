@@ -1,0 +1,2500 @@
+{
+  "version": 1,
+  "platform": 0,
+  "baseline": "Chery Android 3.7.4",
+  "scope": "NTSP remote vehicle controls only; not vehicle capability or live validation",
+  "controls": {
+    "air": {
+      "name": "AirControl",
+      "label": "空调及座舱联动",
+      "path": "/asc/v1/vc/airControl",
+      "fields": {
+        "airType": {
+          "type": "string",
+          "required": false,
+          "observed_values": [
+            "0",
+            "1"
+          ]
+        },
+        "airControlType": {
+          "type": "string",
+          "required": false,
+          "observed_values": [
+            "0",
+            "1"
+          ]
+        },
+        "temperature": {
+          "type": "string",
+          "required": false
+        },
+        "times": {
+          "type": "string",
+          "required": false
+        },
+        "mSeatHeating": {
+          "type": "string",
+          "required": false
+        },
+        "pSeatHeating": {
+          "type": "string",
+          "required": false
+        },
+        "mSeatAiry": {
+          "type": "string",
+          "required": false
+        },
+        "pSeatAiry": {
+          "type": "string",
+          "required": false
+        },
+        "airPurControlType": {
+          "type": "string",
+          "required": false
+        },
+        "frontDefrosting": {
+          "type": "string",
+          "required": false
+        },
+        "backDefrosting": {
+          "type": "string",
+          "required": false
+        },
+        "blSeatHeating": {
+          "type": "string",
+          "required": false
+        },
+        "brSeatHeating": {
+          "type": "string",
+          "required": false
+        },
+        "blSeatAiry": {
+          "type": "string",
+          "required": false
+        },
+        "brSeatAiry": {
+          "type": "string",
+          "required": false
+        },
+        "bmSeatHeating": {
+          "type": "string",
+          "required": false
+        },
+        "bmSeatAiry": {
+          "type": "string",
+          "required": false
+        },
+        "uvDisinfection": {
+          "type": "string",
+          "required": false
+        },
+        "rapidHeat": {
+          "type": "string",
+          "required": false
+        },
+        "rapidCold": {
+          "type": "string",
+          "required": false
+        },
+        "highTempSterilize": {
+          "type": "string",
+          "required": false
+        },
+        "airClean": {
+          "type": "string",
+          "required": false
+        },
+        "healthCabin": {
+          "type": "string",
+          "required": false
+        },
+        "airVent": {
+          "type": "string",
+          "required": false
+        },
+        "thrLeftSeatHeating": {
+          "type": "string",
+          "required": false
+        },
+        "thrLeftSeatAiry": {
+          "type": "string",
+          "required": false
+        },
+        "thrRightSeatHeating": {
+          "type": "string",
+          "required": false
+        },
+        "thrRightSeatAiry": {
+          "type": "string",
+          "required": false
+        },
+        "airCirculation": {
+          "type": "string",
+          "required": false
+        },
+        "hvacTempSetpoint": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          82,
+          86,
+          89,
+          93,
+          97,
+          101,
+          105,
+          109,
+          113,
+          117,
+          121,
+          125,
+          129,
+          133,
+          137,
+          141,
+          145,
+          149,
+          153,
+          157,
+          161,
+          165,
+          169,
+          173,
+          177,
+          181,
+          185,
+          189,
+          193,
+          197
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {
+        "airType": [
+          "0",
+          "1"
+        ],
+        "airControlType": [
+          "0",
+          "1"
+        ]
+      },
+      "enums": {}
+    },
+    "air_appointment_control": {
+      "name": "AirAppointmentControl",
+      "label": "预约空调",
+      "path": "/asc/v3/vc/ac/appoint",
+      "fields": {
+        "plan": {
+          "type": "array",
+          "required": false,
+          "items": {
+            "type": "object",
+            "required": false,
+            "fields": {
+              "controlType": {
+                "type": "string",
+                "required": false
+              },
+              "startTime": {
+                "type": "string",
+                "required": false
+              },
+              "times": {
+                "type": "string",
+                "required": false
+              },
+              "task": {
+                "type": "string",
+                "required": false
+              },
+              "operate": {
+                "type": "string",
+                "required": false
+              },
+              "temperature": {
+                "type": "string",
+                "required": false
+              },
+              "cycle": {
+                "type": "array",
+                "required": false,
+                "items": {
+                  "type": "integer",
+                  "required": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          468
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "appointment_travel": {
+      "name": "AppointmentTravel",
+      "label": "预约出行",
+      "path": "/asc/v1/vc/appointmentTravel",
+      "fields": {
+        "mainSwitcher": {
+          "type": "string",
+          "required": true
+        },
+        "planList": {
+          "type": "array",
+          "required": false,
+          "items": {
+            "type": "object",
+            "required": false,
+            "fields": {
+              "switcher": {
+                "type": "integer",
+                "required": false
+              },
+              "travelTime": {
+                "type": "integer",
+                "required": false
+              },
+              "travelWeekday": {
+                "type": "array",
+                "required": false,
+                "items": {
+                  "type": "integer",
+                  "required": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "planList wire array items; native mapper loops and overwrites same array key for each DTO; generic wire wrapper should not claim App multi-item behavior observed",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          420,
+          425
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "back_lock_control": {
+      "name": "BackLockControl",
+      "label": "后门锁",
+      "path": "/asc/v1/vc/backLockControl",
+      "fields": {},
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": []
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "battery_appointment_control": {
+      "name": "BatteryAppointmentControl",
+      "label": "电池保温预约",
+      "path": "/asc/v3/vc/battery/keep",
+      "fields": {
+        "controlType": {
+          "type": "string",
+          "required": true
+        },
+        "startTime": {
+          "type": "integer",
+          "required": false
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          471,
+          474
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "battery_equal": {
+      "name": "BatteryEqual",
+      "label": "电池均衡",
+      "path": "/sacs/v1/vc/send/command",
+      "fields": {
+        "code": {
+          "type": "string",
+          "required": true
+        },
+        "value": {
+          "type": "string",
+          "required": true,
+          "enum": [
+            "1",
+            "2"
+          ]
+        }
+      },
+      "constants": {
+        "code": "batteryEqualization"
+      },
+      "enums": {
+        "value": [
+          "1",
+          "2"
+        ]
+      },
+      "array_items": {},
+      "notes": "Native state==1 -> wire \"1\"; otherwise wire \"2\".",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          531,
+          532
+        ]
+      },
+      "live_verified": false,
+      "branches": {}
+    },
+    "battery_pack_heat": {
+      "name": "BatteryPackHeat",
+      "label": "电池包加热",
+      "path": "/asc/v1/vc/batteryPackHeat",
+      "fields": {
+        "switchState": {
+          "type": "string",
+          "required": true
+        },
+        "startTime": {
+          "type": "integer",
+          "required": false
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          440,
+          443
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "charge_appoint_control": {
+      "name": "ChargeAppointControl",
+      "label": "预约充电",
+      "path": "/asc/v1/vc/chargeAppointControl",
+      "fields": {
+        "mainSwitch": {
+          "type": "integer",
+          "required": true
+        },
+        "chargeAppointPlans": {
+          "type": "array",
+          "required": false,
+          "items": {
+            "type": "object",
+            "required": false,
+            "fields": {
+              "switchStatus": {
+                "type": "integer",
+                "required": true
+              },
+              "startTime": {
+                "type": "integer",
+                "required": true
+              },
+              "timeConsuming": {
+                "type": "integer",
+                "required": false
+              },
+              "cycleData": {
+                "type": "array",
+                "required": true,
+                "default": [],
+                "items": {
+                  "type": "integer",
+                  "required": false
+                }
+              },
+              "targetSoc": {
+                "type": "integer",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "chargeAppointPlans wire array; item timeConsuming is native hours*60 unless timeMinute explicitly overrides",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          430,
+          435
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "charge_depth_control": {
+      "name": "ChargeDepthControl",
+      "label": "充电深度",
+      "path": "/asc/v1/vc/chargeDepthControl",
+      "fields": {
+        "depth": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          459
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "charge_start_stop_control": {
+      "name": "ChargeStartStopControl",
+      "label": "充电启停",
+      "path": "/asc/v1/vc/chargeStartStopControl",
+      "fields": {
+        "controlType": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          457
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "charging_flap_control": {
+      "name": "ChargingFlapControl",
+      "label": "充电口盖",
+      "path": "/asc/v1/vc/chargingFlapControl",
+      "fields": {
+        "controlType": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          453
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "charging_gun_control": {
+      "name": "ChargingGunControl",
+      "label": "充电枪锁",
+      "path": "/asc/v1/vc/chargingGunControl",
+      "fields": {
+        "lockType": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          455
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "cooling_control": {
+      "name": "CoolingControl",
+      "label": "一键降温",
+      "path": "/asc/v1/vc/coolingControl",
+      "fields": {
+        "mainSwitch": {
+          "type": "integer",
+          "required": false
+        },
+        "duration": {
+          "type": "integer",
+          "required": false
+        },
+        "airType": {
+          "type": "integer",
+          "required": false
+        },
+        "airControlType": {
+          "type": "integer",
+          "required": false
+        },
+        "temperature": {
+          "type": "string",
+          "required": false
+        },
+        "mSeatAiry": {
+          "type": "string",
+          "required": false
+        },
+        "pSeatAiry": {
+          "type": "string",
+          "required": false
+        },
+        "blSeatAiry": {
+          "type": "string",
+          "required": false
+        },
+        "brSeatAiry": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          363,
+          371,
+          375,
+          379,
+          383,
+          387,
+          391,
+          395,
+          399
+        ]
+      },
+      "live_verified": false,
+      "branches": {
+        "mainSwitch": [
+          "mainSwitch",
+          "duration"
+        ]
+      },
+      "observed_values": {},
+      "enums": {}
+    },
+    "eagle_eye": {
+      "name": "EagleEye",
+      "label": "鹰眼功能",
+      "path": "/asc/v1/vc/eagle/eye",
+      "fields": {
+        "controlType": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          711
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "eagle_eye_find_car": {
+      "name": "EagleEyeFindCar",
+      "label": "鹰眼寻车",
+      "path": "/asc/v1/vc/findCar",
+      "fields": {
+        "eagleEyeCtrlType ": {
+          "type": "integer",
+          "required": false
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "exact wire field eagleEyeCtrlType has trailing ASCII space. Keep key spelling. enum/hardware semantics unverified.",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          67
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "engine": {
+      "name": "Engine",
+      "label": "发动机启停",
+      "path": "/asc/v1/vc/engineControl",
+      "fields": {
+        "controlType": {
+          "type": "string",
+          "required": true,
+          "observed_values": [
+            "0",
+            "1"
+          ]
+        },
+        "times": {
+          "type": "integer",
+          "required": false
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          72,
+          75
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {
+        "controlType": [
+          "0",
+          "1"
+        ]
+      },
+      "enums": {}
+    },
+    "find_car": {
+      "name": "FindCar",
+      "label": "鸣笛闪灯寻车",
+      "path": "/asc/v1/vc/findCar",
+      "fields": {
+        "controlType": {
+          "type": "integer",
+          "required": true,
+          "enum": [
+            "1",
+            "2",
+            "3"
+          ]
+        }
+      },
+      "constants": {},
+      "enums": {
+        "controlType": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "array_items": {},
+      "notes": "Integer wire controlType. Native task state=1 ->3, state=2 ->2, other ->1.",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          63
+        ]
+      },
+      "live_verified": false,
+      "branches": {}
+    },
+    "fridge_door": {
+      "name": "FridgeDoor",
+      "label": "冰箱门",
+      "path": "/asc/v1/vc/fridge/door",
+      "fields": {
+        "controlType": {
+          "type": "integer",
+          "required": true
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          523
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "front_trunk_control": {
+      "name": "FrontTrunkControl",
+      "label": "前备厢",
+      "path": "/asc/v1/vc/frontTrunkControl",
+      "fields": {},
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": []
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "front_windshield": {
+      "name": "FrontWindshieldControl",
+      "label": "前挡风玻璃加热",
+      "path": "/asc/v1/vc/frontWindshieldControl",
+      "fields": {
+        "frontWindshieldHeat": {
+          "type": "string",
+          "required": true,
+          "observed_values": [
+            "0",
+            "1"
+          ]
+        },
+        "times": {
+          "type": "integer",
+          "required": false
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          200,
+          203
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {
+        "frontWindshieldHeat": [
+          "0",
+          "1"
+        ]
+      },
+      "enums": {}
+    },
+    "frunk_control": {
+      "name": "FrunkControl",
+      "label": "电动前备厢",
+      "path": "/asc/v1/vc/powered/frunk",
+      "fields": {
+        "controlType": {
+          "type": "integer",
+          "required": true
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          694
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "glove_box_control": {
+      "name": "GloveBoxControl",
+      "label": "手套箱",
+      "path": "/asc/v1/vc/gloveBoxControl",
+      "fields": {
+        "password": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "native wire contains password String supplied by caller; do not assume the separate RC-password RSA transformation is used here",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          451
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "heating_control": {
+      "name": "HeatingControl",
+      "label": "一键加热",
+      "path": "/asc/v1/vc/heatingControl",
+      "fields": {
+        "mainSwitch": {
+          "type": "integer",
+          "required": false
+        },
+        "duration": {
+          "type": "integer",
+          "required": false
+        },
+        "airType": {
+          "type": "integer",
+          "required": false
+        },
+        "airControlType": {
+          "type": "integer",
+          "required": false
+        },
+        "temperature": {
+          "type": "string",
+          "required": false
+        },
+        "mSeatHeating": {
+          "type": "string",
+          "required": false
+        },
+        "pSeatHeating": {
+          "type": "string",
+          "required": false
+        },
+        "blSeatHeating": {
+          "type": "string",
+          "required": false
+        },
+        "brSeatHeating": {
+          "type": "string",
+          "required": false
+        },
+        "steerWheelHeatSwitch": {
+          "type": "string",
+          "required": false
+        },
+        "frontWindshieldHeat": {
+          "type": "string",
+          "required": false
+        },
+        "backDefrosting": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          310,
+          318,
+          322,
+          326,
+          330,
+          334,
+          338,
+          342,
+          346,
+          350,
+          354,
+          358
+        ]
+      },
+      "live_verified": false,
+      "branches": {
+        "mainSwitch": [
+          "mainSwitch",
+          "duration"
+        ]
+      },
+      "observed_values": {},
+      "enums": {}
+    },
+    "lion_ota": {
+      "name": "LionOTA",
+      "label": "座舱OTA",
+      "path": "/asc/v3/vc/lion/ota",
+      "fields": {
+        "otaTaskId": {
+          "type": "string",
+          "required": true
+        },
+        "controlType": {
+          "type": "string",
+          "required": true
+        },
+        "reqNo": {
+          "type": "string",
+          "required": false
+        },
+        "time": {
+          "type": "integer",
+          "required": false
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          494,
+          495,
+          498,
+          502
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "lock": {
+      "name": "LockControl",
+      "label": "车门锁",
+      "path": "/asc/v1/vc/lockControl",
+      "fields": {
+        "lockType": {
+          "type": "string",
+          "required": true,
+          "observed_values": [
+            "0",
+            "1"
+          ]
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          267
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {
+        "lockType": [
+          "0",
+          "1"
+        ]
+      },
+      "enums": {}
+    },
+    "low_beam_control": {
+      "name": "LowBeamControl",
+      "label": "近光灯",
+      "path": "/asc/v1/vc/low/beam",
+      "fields": {
+        "controlType": {
+          "type": "integer",
+          "required": true
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          521
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "ota_upgrade": {
+      "name": "OTAUpgrade",
+      "label": "OTA升级",
+      "path": "/asc/v1/vc/upgrade",
+      "fields": {
+        "otaTaskId": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          446
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "ota_upgrade_plan": {
+      "name": "OTAUpgradePlan",
+      "label": "预约OTA升级",
+      "path": "/asc/v1/vc/appointUpgrade",
+      "fields": {
+        "otaTaskId": {
+          "type": "string",
+          "required": true
+        },
+        "planList": {
+          "type": "array",
+          "required": true,
+          "items": {
+            "type": "integer",
+            "required": false
+          }
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          448,
+          449
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "pet_mode": {
+      "name": "PetMode",
+      "label": "宠物模式",
+      "path": "/asc/v3/vc/pet/mode",
+      "fields": {
+        "controlType": {
+          "type": "integer",
+          "required": true
+        },
+        "temperature": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          505,
+          506
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "quick_go_home": {
+      "name": "QuickGoHome",
+      "label": "快速回家",
+      "path": "/sacs/v1/vc/send/command",
+      "fields": {
+        "code": {
+          "type": "string",
+          "required": true
+        },
+        "value": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "constants": {
+        "code": "quickGoHome",
+        "value": "0"
+      },
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          534,
+          535
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "rear_window_defrosting": {
+      "name": "RearWindowDefrosting",
+      "label": "后窗除霜",
+      "path": "/asc/v1/vc/rear/window/defrosting",
+      "fields": {
+        "controlType": {
+          "type": "integer",
+          "required": true
+        },
+        "times": {
+          "type": "integer",
+          "required": false
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          508,
+          511
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "receive_visitors": {
+      "name": "ReceiveVisitors",
+      "label": "迎宾接待",
+      "path": "/sacs/v1/vc/send/command",
+      "fields": {
+        "code": {
+          "type": "string",
+          "required": true
+        },
+        "value": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "constants": {
+        "code": "receiveVisitors",
+        "value": "0"
+      },
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          537,
+          538
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "refrigerator_control": {
+      "name": "RefrigeratorControl",
+      "label": "冰箱",
+      "path": "/asc/v3/vc/refrigerator",
+      "fields": {
+        "controlType": {
+          "type": "string",
+          "required": false
+        },
+        "temperature": {
+          "type": "string",
+          "required": false
+        },
+        "times": {
+          "type": "string",
+          "required": false
+        },
+        "uvDisinfection": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          479,
+          483,
+          487,
+          491
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "seat": {
+      "name": "SeatControl",
+      "label": "座椅加热通风",
+      "path": "/asc/v1/vc/seatControl",
+      "fields": {
+        "times": {
+          "type": "integer",
+          "required": false
+        },
+        "mSeatHeating": {
+          "type": "string",
+          "required": false,
+          "enum": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        "pSeatHeating": {
+          "type": "string",
+          "required": false,
+          "enum": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        "mSeatAiry": {
+          "type": "string",
+          "required": false,
+          "enum": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        "pSeatAiry": {
+          "type": "string",
+          "required": false,
+          "enum": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        "blSeatHeating": {
+          "type": "string",
+          "required": false,
+          "enum": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        "brSeatHeating": {
+          "type": "string",
+          "required": false,
+          "enum": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        "blSeatAiry": {
+          "type": "string",
+          "required": false,
+          "enum": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        "brSeatAiry": {
+          "type": "string",
+          "required": false,
+          "enum": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        "bmSeatHeating": {
+          "type": "string",
+          "required": false,
+          "enum": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        "bmSeatAiry": {
+          "type": "string",
+          "required": false,
+          "enum": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        "thrLeftSeatHeating": {
+          "type": "string",
+          "required": false,
+          "enum": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        },
+        "thrLeftSeatAiry": {
+          "type": "string",
+          "required": false,
+          "enum": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        },
+        "thrRightSeatHeating": {
+          "type": "string",
+          "required": false,
+          "enum": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        },
+        "thrRightSeatAiry": {
+          "type": "string",
+          "required": false,
+          "enum": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          208,
+          212,
+          216,
+          220,
+          224,
+          228,
+          232,
+          236,
+          240,
+          244,
+          248,
+          252,
+          256,
+          260,
+          264
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "sentinel_booking": {
+      "name": "SentinelBooking",
+      "label": "预约哨兵",
+      "path": "/asc/v1/vc/sentinel/book",
+      "fields": {
+        "controlType": {
+          "type": "integer",
+          "required": true
+        },
+        "executeTime": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          516,
+          517
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "sentinel_mode": {
+      "name": "SentinelMode",
+      "label": "哨兵模式",
+      "path": "/asc/v1/vc/sentinel/mode",
+      "fields": {
+        "controlType": {
+          "type": "integer",
+          "required": true
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          514
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "steering_wheel_control": {
+      "name": "SteeringWheelControl",
+      "label": "方向盘加热",
+      "path": "/asc/v1/vc/steeringWheelControl",
+      "fields": {
+        "controlType": {
+          "type": "string",
+          "required": true
+        },
+        "level": {
+          "type": "integer",
+          "required": false
+        },
+        "times": {
+          "type": "integer",
+          "required": false
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          299,
+          302,
+          306
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "sun_shade_control": {
+      "name": "SunShadeControl",
+      "label": "遮阳帘",
+      "path": "/asc/v1/vc/sunshade",
+      "fields": {
+        "controlType": {
+          "type": "integer",
+          "required": true
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          519
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "sunroof": {
+      "name": "SkylightControl",
+      "label": "天窗",
+      "path": "/asc/v1/vc/skylightControl",
+      "fields": {
+        "skylightType": {
+          "type": "string",
+          "required": true,
+          "observed_values": [
+            "0",
+            "1"
+          ]
+        },
+        "controlType": {
+          "type": "string",
+          "required": true,
+          "observed_values": [
+            "0",
+            "1",
+            "2"
+          ]
+        },
+        "skylightPosition": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "wire skylightPosition is native percent-1 serialized as string; do not apply ordinary 0..100 percentage assumptions",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          292,
+          293,
+          296
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {
+        "skylightType": [
+          "0",
+          "1"
+        ],
+        "controlType": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enums": {}
+    },
+    "supply_power_supply": {
+      "name": "SupplyPowerSupply",
+      "label": "补电",
+      "path": "/sacs/v1/vc/send/command",
+      "fields": {
+        "code": {
+          "type": "string",
+          "required": true
+        },
+        "value": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "constants": {
+        "code": "powerSupply",
+        "value": "0"
+      },
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          525,
+          526
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "tailgate": {
+      "name": "TailgateControl",
+      "label": "尾门",
+      "path": "/asc/v1/vc/tailgateControl",
+      "fields": {
+        "controlType": {
+          "type": "string",
+          "required": true,
+          "observed_values": [
+            "0",
+            "1"
+          ]
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          269
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {
+        "controlType": [
+          "0",
+          "1"
+        ]
+      },
+      "enums": {}
+    },
+    "theft_remind": {
+      "name": "TheftRemind",
+      "label": "防盗提醒",
+      "path": "/asc/v1/vc/theftAlarm/setSwitch",
+      "fields": {
+        "theftAlarmSwitch": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "vin/seq use selected vehicle and generated seq; native optional Vin override changes seq prefix, not an independent caller field",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          408
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "vehicle_inspection": {
+      "name": "VehicleInspection",
+      "label": "车辆检测",
+      "path": "/asc/v3/vc/inspection",
+      "fields": {},
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": []
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "vehicle_location": {
+      "name": "VehicleLocation",
+      "label": "车辆定位刷新",
+      "path": "/asc/v1/vc/vehicleLocation",
+      "fields": {},
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": []
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "vehicle_standby": {
+      "name": "VehicleStandby",
+      "label": "立即备车",
+      "path": "/asc/v3/vc/easy/travel",
+      "fields": {
+        "type": {
+          "type": "string",
+          "required": true
+        },
+        "prepareCarSwitch": {
+          "type": "string",
+          "required": true
+        },
+        "startTime": {
+          "type": "string",
+          "required": false
+        },
+        "airControlType": {
+          "type": "integer",
+          "required": false
+        },
+        "airType": {
+          "type": "integer",
+          "required": false
+        },
+        "temperature": {
+          "type": "string",
+          "required": false
+        },
+        "frontDefrosting": {
+          "type": "integer",
+          "required": false
+        },
+        "backDefrosting": {
+          "type": "integer",
+          "required": false
+        },
+        "mSeatHeating": {
+          "type": "integer",
+          "required": false
+        },
+        "pSeatHeating": {
+          "type": "integer",
+          "required": false
+        },
+        "mSeatAiry": {
+          "type": "integer",
+          "required": false
+        },
+        "pSeatAiry": {
+          "type": "integer",
+          "required": false
+        },
+        "blSeatAiry": {
+          "type": "integer",
+          "required": false
+        },
+        "brSeatAiry": {
+          "type": "integer",
+          "required": false
+        },
+        "blSeatHeating": {
+          "type": "integer",
+          "required": false
+        },
+        "brSeatHeating": {
+          "type": "integer",
+          "required": false
+        },
+        "steeringWheelControlType": {
+          "type": "integer",
+          "required": false
+        },
+        "steeringWheelLevel": {
+          "type": "integer",
+          "required": false
+        },
+        "code": {
+          "type": "string",
+          "required": false
+        },
+        "batteryWarm": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "constants": {
+        "type": "3"
+      },
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          540,
+          541,
+          544,
+          548,
+          552,
+          556,
+          560,
+          564,
+          568,
+          572,
+          576,
+          580,
+          584,
+          588,
+          592,
+          596,
+          600,
+          604,
+          608,
+          612
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "vehicle_standby_reservation": {
+      "name": "VehicleStandbyReservation",
+      "label": "预约备车",
+      "path": "/asc/v3/vc/easy/travel",
+      "fields": {
+        "type": {
+          "type": "string",
+          "required": true
+        },
+        "prepareCarSwitch": {
+          "type": "string",
+          "required": true
+        },
+        "startTime": {
+          "type": "string",
+          "required": false
+        },
+        "airControlType": {
+          "type": "integer",
+          "required": false
+        },
+        "airType": {
+          "type": "integer",
+          "required": false
+        },
+        "temperature": {
+          "type": "string",
+          "required": false
+        },
+        "frontDefrosting": {
+          "type": "integer",
+          "required": false
+        },
+        "backDefrosting": {
+          "type": "integer",
+          "required": false
+        },
+        "mSeatHeating": {
+          "type": "integer",
+          "required": false
+        },
+        "pSeatHeating": {
+          "type": "integer",
+          "required": false
+        },
+        "mSeatAiry": {
+          "type": "integer",
+          "required": false
+        },
+        "pSeatAiry": {
+          "type": "integer",
+          "required": false
+        },
+        "blSeatAiry": {
+          "type": "integer",
+          "required": false
+        },
+        "brSeatAiry": {
+          "type": "integer",
+          "required": false
+        },
+        "blSeatHeating": {
+          "type": "integer",
+          "required": false
+        },
+        "brSeatHeating": {
+          "type": "integer",
+          "required": false
+        },
+        "steeringWheelControlType": {
+          "type": "integer",
+          "required": false
+        },
+        "steeringWheelLevel": {
+          "type": "integer",
+          "required": false
+        },
+        "code": {
+          "type": "string",
+          "required": false
+        },
+        "batteryWarm": {
+          "type": "string",
+          "required": false
+        },
+        "cycle": {
+          "type": "array",
+          "required": false,
+          "items": {
+            "type": "integer",
+            "required": false
+          }
+        }
+      },
+      "constants": {
+        "type": "1"
+      },
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          615,
+          616,
+          619,
+          623,
+          627,
+          631,
+          635,
+          639,
+          643,
+          647,
+          651,
+          655,
+          659,
+          663,
+          667,
+          671,
+          675,
+          679,
+          683,
+          687,
+          691
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "vehicle_start_control": {
+      "name": "VehicleStartControl",
+      "label": "车辆上电启动",
+      "path": "/asc/v1/vc/vehicleStartControl",
+      "fields": {},
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": []
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "vehicle_temp_start": {
+      "name": "VehicleTempStart",
+      "label": "临时启动",
+      "path": "/asc/v3/vc/temp/start",
+      "fields": {},
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": []
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "vehicle_udp_awaken": {
+      "name": "VehicleUdpAwaken",
+      "label": "唤醒车辆",
+      "path": "/asc/v1/vc/wakeup",
+      "fields": {
+        "iccid": {
+          "type": "string",
+          "required": false
+        },
+        "sn": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          698,
+          702
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "voltage": {
+      "name": "Voltage",
+      "label": "高压电源",
+      "path": "/asc/v3/vc/voltage",
+      "fields": {
+        "controlType": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          464
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "warm_power": {
+      "name": "WarmPower",
+      "label": "保持温度",
+      "path": "/sacs/v1/vc/send/command",
+      "fields": {
+        "code": {
+          "type": "string",
+          "required": true
+        },
+        "value": {
+          "type": "string",
+          "required": true,
+          "enum": [
+            "1",
+            "2"
+          ]
+        }
+      },
+      "constants": {
+        "code": "keepWarm"
+      },
+      "enums": {
+        "value": [
+          "1",
+          "2"
+        ]
+      },
+      "array_items": {},
+      "notes": "Native state==1 -> wire \"1\"; otherwise wire \"2\".",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          528,
+          529
+        ]
+      },
+      "live_verified": false,
+      "branches": {}
+    },
+    "welcome_light_control": {
+      "name": "WelcomeLightControl",
+      "label": "迎宾灯",
+      "path": "/asc/v1/vc/welcomeLightControl",
+      "fields": {
+        "controlType": {
+          "type": "string",
+          "required": true
+        },
+        "mode": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          461,
+          462
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {},
+      "enums": {}
+    },
+    "window": {
+      "name": "WindowControl",
+      "label": "车窗",
+      "path": "/asc/v1/vc/windowControl",
+      "fields": {
+        "controlType": {
+          "type": "string",
+          "required": false,
+          "observed_values": [
+            "0",
+            "1",
+            "2"
+          ]
+        },
+        "lfType": {
+          "type": "integer",
+          "required": false
+        },
+        "rfType": {
+          "type": "integer",
+          "required": false
+        },
+        "lbType": {
+          "type": "integer",
+          "required": false
+        },
+        "rbType": {
+          "type": "integer",
+          "required": false
+        }
+      },
+      "constants": {},
+      "array_items": {},
+      "notes": "",
+      "evidence": {
+        "body": "C0185bfg_n.java",
+        "path": "C0173bfg_b.java",
+        "lines": [
+          273,
+          277,
+          281,
+          285,
+          289
+        ]
+      },
+      "live_verified": false,
+      "branches": {},
+      "observed_values": {
+        "controlType": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enums": {}
+    }
+  },
+  "unmapped_tasks": [
+    {
+      "request_type": "BleContinueRkeAction",
+      "status": "not_in_ntsp_mapper",
+      "reason": "BLE transport and independent authorized key session required"
+    },
+    {
+      "request_type": "BleLeftFrontDoor",
+      "status": "not_in_ntsp_mapper",
+      "reason": "BLE transport and independent authorized key session required"
+    },
+    {
+      "request_type": "BleRkeAction",
+      "status": "not_in_ntsp_mapper",
+      "reason": "BLE transport and independent authorized key session required"
+    },
+    {
+      "request_type": "BleStopRkeAction",
+      "status": "not_in_ntsp_mapper",
+      "reason": "BLE transport and independent authorized key session required"
+    },
+    {
+      "request_type": "BleVehicleStatus",
+      "status": "not_in_ntsp_mapper",
+      "reason": "BLE transport and independent authorized key session required"
+    },
+    {
+      "request_type": "BleVehicleStatusEnable",
+      "status": "not_in_ntsp_mapper",
+      "reason": "BLE transport and independent authorized key session required"
+    },
+    {
+      "request_type": "BleWakeUp",
+      "status": "not_in_ntsp_mapper",
+      "reason": "BLE transport and independent authorized key session required"
+    },
+    {
+      "request_type": "CabOverheatProtectionMode",
+      "status": "not_in_ntsp_mapper",
+      "reason": "No path in examined NTSP CmdTaskMapPath. Different TSP adapter required; do not invent NTSP endpoint or use another platform signature."
+    },
+    {
+      "request_type": "CampingMode",
+      "status": "not_in_ntsp_mapper",
+      "reason": "No path in examined NTSP CmdTaskMapPath. Different TSP adapter required; do not invent NTSP endpoint or use another platform signature."
+    },
+    {
+      "request_type": "DefenseMode",
+      "status": "not_in_ntsp_mapper",
+      "reason": "No path in examined NTSP CmdTaskMapPath. Different TSP adapter required; do not invent NTSP endpoint or use another platform signature."
+    },
+    {
+      "request_type": "DoorControl",
+      "status": "not_in_ntsp_mapper",
+      "reason": "No path in examined NTSP CmdTaskMapPath. Different TSP adapter required; do not invent NTSP endpoint or use another platform signature."
+    },
+    {
+      "request_type": "FenceSet",
+      "status": "not_in_ntsp_mapper",
+      "reason": "No path in examined NTSP CmdTaskMapPath. Different TSP adapter required; do not invent NTSP endpoint or use another platform signature."
+    },
+    {
+      "request_type": "GreenCabinAir",
+      "status": "not_in_ntsp_mapper",
+      "reason": "No path in examined NTSP CmdTaskMapPath. Different TSP adapter required; do not invent NTSP endpoint or use another platform signature."
+    },
+    {
+      "request_type": "NapMode",
+      "status": "not_in_ntsp_mapper",
+      "reason": "No path in examined NTSP CmdTaskMapPath. Different TSP adapter required; do not invent NTSP endpoint or use another platform signature."
+    },
+    {
+      "request_type": "OpenAirState",
+      "status": "not_in_ntsp_mapper",
+      "reason": "No path in examined NTSP CmdTaskMapPath. Different TSP adapter required; do not invent NTSP endpoint or use another platform signature."
+    },
+    {
+      "request_type": "Power",
+      "status": "not_in_ntsp_mapper",
+      "reason": "No path in examined NTSP CmdTaskMapPath. Different TSP adapter required; do not invent NTSP endpoint or use another platform signature."
+    },
+    {
+      "request_type": "SceneInstructCtrl",
+      "status": "not_in_ntsp_mapper",
+      "reason": "No path in examined NTSP CmdTaskMapPath. Different TSP adapter required; do not invent NTSP endpoint or use another platform signature."
+    }
+  ],
+  "array_item_schemas": {
+    "TravelAppointItem": {
+      "type": "object",
+      "fields": [
+        {
+          "name": "switcher",
+          "wire_type": "integer",
+          "required": false
+        },
+        {
+          "name": "travelTime",
+          "wire_type": "integer",
+          "required": false
+        },
+        {
+          "name": "travelWeekday",
+          "wire_type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "required": false
+        }
+      ],
+      "source": "work/chery/decompiled-bfg/sources/bfg_e/C0176bfg_e.java",
+      "lines": [
+        29,
+        40
+      ]
+    },
+    "ChargeAppointItem": {
+      "type": "object",
+      "fields": [
+        {
+          "name": "switchStatus",
+          "wire_type": "integer",
+          "required": true
+        },
+        {
+          "name": "startTime",
+          "wire_type": "integer",
+          "required": true
+        },
+        {
+          "name": "timeConsuming",
+          "wire_type": "integer",
+          "required": false,
+          "note": "native getTimeConsuming hours*60; getTimeMinute overrides with explicit minutes"
+        },
+        {
+          "name": "cycleData",
+          "wire_type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "required": true,
+          "default": []
+        },
+        {
+          "name": "targetSoc",
+          "wire_type": "integer",
+          "required": false
+        }
+      ],
+      "source": "work/chery/decompiled-bfg/sources/bfg_e/C0179bfg_h.java",
+      "lines": [
+        28,
+        46
+      ]
+    },
+    "AcAppointPlan": {
+      "type": "object",
+      "fields": [
+        {
+          "name": "controlType",
+          "wire_type": "string",
+          "required": false
+        },
+        {
+          "name": "startTime",
+          "wire_type": "string",
+          "required": false
+        },
+        {
+          "name": "times",
+          "wire_type": "string",
+          "required": false
+        },
+        {
+          "name": "task",
+          "wire_type": "string",
+          "required": false
+        },
+        {
+          "name": "operate",
+          "wire_type": "string",
+          "required": false
+        },
+        {
+          "name": "temperature",
+          "wire_type": "string",
+          "required": false
+        },
+        {
+          "name": "cycle",
+          "wire_type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "required": false
+        }
+      ],
+      "source": "work/chery/decompiled-bfg/sources/bfg_e/C0183bfg_l.java",
+      "lines": [
+        29,
+        55
+      ]
+    },
+    "OTAPlanTimestamp": {
+      "type": "integer",
+      "source": "work/chery/decompiled-bfg/sources/bfg_e/C0181bfg_j.java",
+      "lines": [
+        28,
+        31
+      ]
+    },
+    "CycleDay": {
+      "type": "integer",
+      "source": "work/chery/decompiled-bfg/sources/bfg_e/C0174bfg_c.java",
+      "lines": [
+        27,
+        30
+      ]
+    }
+  },
+  "limitations": [
+    "This catalog describes NTSP platform=0. DTSP platform=1 uses a documented subset adapter; STSP remains unsupported.",
+    "Constructor-required fields describe original serializer, not every server/hardware requirement.",
+    "No new real vehicle commands were sent. Accepted A00079 requires matching final receipt."
+  ]
+}

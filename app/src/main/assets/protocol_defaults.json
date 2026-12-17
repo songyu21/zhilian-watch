@@ -1,0 +1,10 @@
+{
+  "app_version": "3.7.4",
+  "app_version_code": "26052101",
+  "auth_base": "https://uaa2c.chery.cn",
+  "bff_base": "https://mobile-consumer-sapp.chery.cn",
+  "ntsp_base": "https://app-lioncloud.mychery.com",
+  "brand": "chery",
+  "app_body_key_base64": "vVfnp9ozfDQyonMKuqgZUWjtdV+7PtBqtMCwJqz2HKQ=",
+  "ntsp_app_secret": "de07173a4e4b35c3067fb5333e48e300"
+}
