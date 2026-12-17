@@ -11,8 +11,8 @@ android {
         applicationId = "io.github.cherycontrol.watch"
         minSdk = 26
         targetSdk = 35
-        versionCode = 7
-        versionName = "0.3.3"
+        versionCode = 8
+        versionName = "0.3.4"
     }
 
     signingConfigs {

@@ -88,11 +88,15 @@ class WatchBle(private val ctx: Context, private val emit: (String, String) -> U
             if (state == CheryBleKeyClient.State.FAILED) {
                 canControl = false
                 val msg = message.ifBlank { "连接失败" }
-                val retryable = (msg.startsWith("连接已断开") || msg.startsWith("车辆蓝牙连接失败")) && retryLeft > 0 && retryCar != null
+                val scanFail = msg.startsWith("蓝牙扫描失败")
+                val linkFail = msg.startsWith("连接已断开") || msg.startsWith("车辆蓝牙连接失败")
+                val retryable = (scanFail || linkFail) && retryLeft > 0 && retryCar != null
                 if (retryable) {
                     retryLeft--
-                    post("连接中断", "链路中断，2 秒后自动重试（剩余 $retryLeft 次）")
-                    main.postDelayed({ val c = retryCar; if (c != null) connectOnce(c) }, 2000)
+                    val delay = if (scanFail) 6000L else 2000L
+                    val what = if (scanFail) "蓝牙扫描暂时不可用" else "链路中断"
+                    post("连接中断", "$what，${delay / 1000} 秒后自动重试（剩余 $retryLeft 次）")
+                    main.postDelayed({ val c = retryCar; if (c != null) connectOnce(c) }, delay)
                 } else {
                     BleKeepService.stop(ctx)
                     retryCar = null
@@ -216,6 +220,14 @@ class WatchBle(private val ctx: Context, private val emit: (String, String) -> U
             val id = identity ?: throw IllegalStateException("本机身份缺失，请先准备本机钥匙")
             val store = materials ?: throw IllegalStateException("钥匙存储未就绪")
             canControl = false
+            val bm = ctx.getSystemService(android.bluetooth.BluetoothManager::class.java)
+            val adapter = bm?.adapter
+            if (adapter == null || !adapter.isEnabled) {
+                retryCar = null; retryLeft = 0
+                BleKeepService.stop(ctx)
+                post("连接失败", "手表蓝牙未开启，请先在系统设置中打开蓝牙后重试")
+                return
+            }
             post("正在准备连接", "读取车辆蓝牙标识与钥匙材料…")
             val sources = ArrayList<JSONObject>()
             sources.add(car)
